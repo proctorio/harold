@@ -258,8 +258,8 @@ export function Doc(source, onEnd)
 	}
 
 	// A detected language overrides the declared page language only when it
-	// passes the confidence bar in detectTextLanguage (finding F8); anything
-	// weaker returns null, which keeps the declared language when one is present.
+	// passes the confidence bar in detectTextLanguage; anything weaker returns
+	// null, which keeps the declared language when one is present.
 	function detectLanguageOf(text)
 	{
 		return detectTextLanguage(text);

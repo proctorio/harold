@@ -168,7 +168,7 @@ describe("lockdown reads in the service worker", () =>
 	}
 
 	/**
-	 * @description Registers a player endpoint that counts what Herald asks it
+	 * @description Registers a player endpoint that counts what Harold asks it
 	 * to do, and reports itself stopped.
 	 *
 	 * @return {Object} - The counts and the texts it was asked to play.
@@ -236,7 +236,7 @@ describe("lockdown reads in the service worker", () =>
 		chrome.__tts.eventScript = [{ type: "start" }];
 	});
 
-	it("speaks a lockdown selection after stopping Herald's player, touching no page", async() =>
+	it("speaks a lockdown selection after stopping Harold's player, touching no page", async() =>
 	{
 		const player = recordingPlayer();
 
@@ -250,7 +250,7 @@ describe("lockdown reads in the service worker", () =>
 		expect(await bgPageInvoke("getPlaybackState")).toEqual({ state: "PLAYING" });
 	});
 
-	it("speaks a lockdown selection when Herald has no player at all", async() =>
+	it("speaks a lockdown selection when Harold has no player at all", async() =>
 	{
 		expect(fromLockdown("readSelection", { tabId: 1,
 																																									text: "Question one" })).toEqual(ACCEPTED);
@@ -260,7 +260,7 @@ describe("lockdown reads in the service worker", () =>
 		expect(chrome.__recorded.executeScript).toHaveLength(0);
 	});
 
-	it("lets a read the student started from Herald survive a lockdown stop", async() =>
+	it("lets a read the student started from Harold survive a lockdown stop", async() =>
 	{
 		const player = recordingPlayer();
 		await bgPageInvoke("playText", ["The student's own read", {}]);
@@ -292,7 +292,7 @@ describe("lockdown reads in the service worker", () =>
 		ttsStop.mockRestore();
 	});
 
-	it("honors a stop sent right after readSelection, while Herald is still stopping its player", async() =>
+	it("honors a stop sent right after readSelection, while Harold is still stopping its player", async() =>
 	{
 		const player = recordingPlayer();
 
@@ -377,7 +377,7 @@ describe("lockdown reads in the service worker", () =>
 		ttsStop.mockRestore();
 	});
 
-	it("drives a lockdown read with Herald's pause, play and stop shortcuts, never touching a page", async() =>
+	it("drives a lockdown read with Harold's pause, play and stop shortcuts, never touching a page", async() =>
 	{
 		const player = recordingPlayer();
 		await chrome.storage.local.set({ sourceUri: "contentscript:1" });

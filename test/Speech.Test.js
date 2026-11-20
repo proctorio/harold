@@ -224,7 +224,7 @@ describe("outside interruption", () =>
 
 	/**
 	 * @description Delivers the final event chrome.tts sends when a stop() or speak()
-	 * that did not come from Herald's engine ends the utterance.
+	 * that did not come from Harold's engine ends the utterance.
 	 *
 	 * @param {number} [index] - Which utterance the event is for.
 	 */

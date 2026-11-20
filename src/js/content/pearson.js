@@ -9,10 +9,10 @@ function findNavButton(arrowSelector, labelSelector)
 var prevBtn = findNavButton("svg.leftArrow", "button[aria-label^=prev]");
 var nextBtn = findNavButton("svg.rightArrow", "button[aria-label^=next]");
 
-var rad = heraldDoc;
+var rad = haroldDoc;
 var currentIndex = 0;
 
-heraldDoc = {
+haroldDoc = {
 	getCurrentIndex()
 	{
 		return currentIndex = 0;

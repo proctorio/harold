@@ -15,7 +15,7 @@ labels: bug
 
 **Environment**
 
-- Herald version (options page footer):
+- Harold version (options page footer):
 - Chrome version:
 - Operating system:
 - Page or site where it happened (if shareable):

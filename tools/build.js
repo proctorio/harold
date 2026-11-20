@@ -42,11 +42,11 @@ if (existsSync(CONTENT_ENTRIES))
 // icons for store packages. Beta channel branding is applied by the
 // internal release pipeline, never here: the public repo carries no
 // stamping logic and no badge art.
-const channel = process.env.HERALD_CHANNEL ?? (process.env.TF_BUILD ? "prod" : "dev");
+const channel = process.env.HAROLD_CHANNEL ?? (process.env.TF_BUILD ? "prod" : "dev");
 
 if (!["dev", "prod"].includes(channel))
 {
-	throw new Error(`Unknown HERALD_CHANNEL "${channel}"; valid channels: dev, prod`);
+	throw new Error(`Unknown HAROLD_CHANNEL "${channel}"; valid channels: dev, prod`);
 }
 
 if (channel === "prod")

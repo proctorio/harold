@@ -64,7 +64,7 @@ import { registerMessageListener } from "./messaging.js";
 
 	// Classic quiz markup, or the New Quizzes app root: New Quizzes can take
 	// the page itself on assignment URLs (/assignments/N/taking/N/take), which
-	// the quiz path test above does not match.
+	// the quiz path check above does not match.
 	function hasQuizMarkup()
 	{
 		return Boolean(document.querySelector("#questions, .question_holder, .display_question, .quiz_sortable, #new-quizzes-root"));
@@ -73,7 +73,7 @@ import { registerMessageListener } from "./messaging.js";
 	async function getCurrentIndex() 
 	{
 		if (await getSelectedText()) return -100;
-		else return heraldDoc.getCurrentIndex();
+		else return haroldDoc.getCurrentIndex();
 	}
 
 	async function getTexts(index, quietly) 
@@ -85,7 +85,7 @@ import { registerMessageListener } from "./messaging.js";
 		}
 		else 
 		{
-			return Promise.resolve(heraldDoc.getTexts(index, quietly))
+			return Promise.resolve(haroldDoc.getTexts(index, quietly))
 				.then(function(texts) 
 				{
 					if (texts && Array.isArray(texts)) 
@@ -100,7 +100,7 @@ import { registerMessageListener } from "./messaging.js";
 
 	function getSelectedText() 
 	{
-		if (heraldDoc.getSelectedText) return heraldDoc.getSelectedText();
+		if (haroldDoc.getSelectedText) return haroldDoc.getSelectedText();
 		
 		return window.getSelection().toString().trim();
 	}
@@ -134,13 +134,12 @@ import { registerMessageListener } from "./messaging.js";
 		return navigator.userActivation && navigator.userActivation.hasBeenActive;
 	}
 
-	// F6 overlay auto-announce (milestone M5): in exam-safe mode, watch for
-	// the proctoring intervention overlay and forward its text to the
-	// player's announce channel. This is the one sanctioned exception to
-	// never reading without an explicit user action. Detection ships
-	// disabled: config.EXAM_OVERLAY_SELECTOR is empty until decision D15
-	// supplies the overlay DOM contract; the examOverlaySelector storage
-	// override exists so tests can exercise the channel until D15 lands.
+	// Overlay auto-announce: in exam-safe mode, watch for the proctoring
+	// intervention overlay and forward its text to the player's announce
+	// channel. This is the one exception to never reading without an
+	// explicit user action. Detection ships disabled:
+	// config.EXAM_OVERLAY_SELECTOR stays empty until the overlay's DOM
+	// contract is settled; the examOverlaySelector storage key overrides it.
 	getSettings(["examSafeMode", "examOverlaySelector"])
 		.then(settings =>
 		{
@@ -175,8 +174,8 @@ export function getInnerText(elem)
 	return text ? text.trim() : "";
 }
 
-// jQuery's :visible test, byte for byte (the element consumes layout
-// boxes), shared by the site handlers so extraction decisions never drift
+// jQuery's :visible check, byte for byte (the element consumes layout
+// boxes), shared by the site handlers so what extraction reads never drifts
 // from the upstream behavior built on it.
 export function isElementVisible(elem)
 {
@@ -260,15 +259,14 @@ export const getMath = (function()
 	return () => promise = promise.then(math => math || makeMath());
 })();
 
-// exam overlay announcements (F6) --------------------------
+// exam overlay announcements -------------------------------
 
 // Debounce window for overlay mutation bursts, in milliseconds.
 export const overlayDebounceMillis = 300;
 
 // Resolves the overlay selector to watch: exam-safe mode must be on and a
-// selector must be configured. The examOverlaySelector storage key wins
-// over the config constant; it is a test seam that decision D15's selector
-// contract will replace.
+// selector must be configured. The examOverlaySelector storage key wins over
+// the config constant.
 export function getExamOverlaySelector(settings)
 {
 	if (!settings || !settings.examSafeMode) return null;
@@ -313,9 +311,8 @@ export function watchExamOverlay(selector, notify)
 	}
 }
 
-// innerText of an unrendered element falls back to textContent in the
-// browser; jsdom (the unit suite) implements no innerText at all, so the
-// same fallback is spelled out here.
+// innerText of an unrendered element falls back to textContent; where
+// innerText is missing altogether, the same fallback is spelled out here.
 function getOverlayText(overlay)
 {
 	const text = overlay.innerText != null ? overlay.innerText : overlay.textContent;

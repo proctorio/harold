@@ -1,8 +1,8 @@
-# Herald
+# Harold
 
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/jnchlbdjpliafjnppcmhfjogpajfejjl">
-    <img alt="Add Herald to Chrome" src="https://img.shields.io/badge/Add_to_Chrome-Herald_Beta-4285F4?style=for-the-badge&logo=google-chrome&logoColor=white">
+    <img alt="Add Harold to Chrome" src="https://img.shields.io/badge/Add_to_Chrome-Harold_Beta-4285F4?style=for-the-badge&logo=google-chrome&logoColor=white">
   </a>
 </p>
 <p align="center">
@@ -15,32 +15,34 @@
 </p>
 
 A local-first text to speech reader for the browser, built to coexist with
-locked-down assessment environments. Herald reads web page content aloud
+locked-down assessment environments. Harold reads web page content aloud
 using the voices already installed on your device. It makes zero network
 requests: no account, no cloud, no telemetry.
 
+Harold was previously named Herald.
+
 ## Install
 
-Click the Add to Chrome button above, or find "Herald Beta: Text to Speech
+Click the Add to Chrome button above, or find "Harold Beta: Text to Speech
 Reader" on the [Chrome Web Store](https://chromewebstore.google.com/detail/jnchlbdjpliafjnppcmhfjogpajfejjl).
-Herald currently ships through the beta channel listing; the production
+Harold currently ships through the beta channel listing; the production
 listing is being prepared. Every store release is also published under
-[Releases](https://github.com/proctorio/herald/releases) with the exact
+[Releases](https://github.com/proctorio/harold/releases) with the exact
 store artifact attached.
 
 ## Getting help
 
-This repository is the front door for everything Herald:
+This repository is the front door for everything Harold:
 
 - **Bugs and accessibility issues:** open an
-  [issue](https://github.com/proctorio/herald/issues). Accessibility
+  [issue](https://github.com/proctorio/harold/issues). Accessibility
   problems have their own template and are treated as high priority.
 - **Questions and ideas:** start a
-  [discussion](https://github.com/proctorio/herald/discussions).
+  [discussion](https://github.com/proctorio/harold/discussions).
 - **Security or privacy reports:** use GitHub's
-  [private vulnerability reporting](https://github.com/proctorio/herald/security/advisories/new)
+  [private vulnerability reporting](https://github.com/proctorio/harold/security/advisories/new)
   on this repository. See `SECURITY.md`.
-- **Privacy policy:** [docs/herald/PRIVACY.md](docs/herald/PRIVACY.md).
+- **Privacy policy:** [docs/harold/PRIVACY.md](docs/harold/PRIVACY.md).
 
 ## Contributing
 
@@ -63,9 +65,9 @@ zero-network-egress default is not negotiable).
 
 ## Provenance
 
-Herald is a fork of the MIT licensed
+Harold is a fork of the MIT licensed
 [Read Aloud](https://github.com/ken107/read-aloud) project by Hai Phan.
-Herald is an independent project and is not affiliated with or endorsed by
+Harold is an independent project and is not affiliated with or endorsed by
 the original author. See `FORK.md` for the fork record, `NOTICE` for
 attribution, and `LICENSE` for the license text, which retains the original
 copyright line.

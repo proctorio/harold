@@ -1,6 +1,6 @@
-/* Options pages, styled with the RDS tokens defined in common.css: base
+/* Options pages, styled with the design tokens defined in common.css: base
    surface behind white (dark: slate) rounded cards, filled and outlined
-   RDS buttons, native controls tinted through the token palette. */
+   buttons, native controls tinted through the token palette. */
 
 * {
   box-sizing: border-box;
@@ -26,8 +26,7 @@ body {
   margin-bottom: var(--space-8);
 }
 
-/* Footer row of a card: divider plus quiet links, the RDS support-section
-   caption pattern. */
+/* Footer row of a card: divider plus quiet links. */
 .card-separator {
   height: 1px;
   background: var(--background-separator);
@@ -111,9 +110,9 @@ input {
   line-height: inherit;
 }
 
-/* Native checkboxes: the RDS checkbox spec's 18px box with the success
-   ramp as the checked fill; accent-color plus color-scheme (set in
-   common.css for dark) renders every state natively and accessibly. */
+/* Native checkboxes: 18px, with the success ramp as the checked fill;
+   accent-color plus color-scheme (set in common.css for dark) renders every
+   state natively and accessibly. */
 input[type=checkbox] {
   width: calc(var(--space-16) + var(--space-2));
   height: calc(var(--space-16) + var(--space-2));
@@ -126,7 +125,7 @@ input[type=checkbox] + span {
   margin-left: var(--space-8);
 }
 
-/* Buttons: the two RDS variants. Filled is the primary action; outlined is
+/* Buttons: two variants. Filled is the primary action; outlined is
    everything else, including the small icon-only buttons. */
 .btn {
   display: inline-flex;
@@ -233,9 +232,8 @@ input[type=checkbox] + span {
 }
 
 /* Sliders: a native range input inside the .slider container built by
-   createSlider (options.js). project-local composition: RDS publishes no
-   slider component, so the track and thumb reuse the border and inverse
-   button ramps. Keyboard, slider role, and value semantics all stay
+   createSlider (options.js). The track and thumb reuse the border and
+   inverse button ramps; keyboard, slider role, and value semantics all stay
    native. */
 .slider {
   display: flex;

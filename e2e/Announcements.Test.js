@@ -1,5 +1,5 @@
 /**
- * Links and buttons are announced screen-reader style (HERALD-6/7/8, owner
+ * Links and buttons are announced screen-reader style (QA items 6-8, owner
  * decisions 2026-09-25): buttons always ("Submit answers, button"); links
  * with visible text only when the reader turns on Announce links, because
  * in running prose they arrive every few words; and a control with no
@@ -101,7 +101,7 @@ test.describe("link and button announcements", () =>
 		expect(text).not.toContain("Zoom in");
 
 		const after = await page.evaluate(() => ({
-			surrogates: document.querySelectorAll(".herald-role, .herald-alt, .herald-numbering").length,
+			surrogates: document.querySelectorAll(".harold-role, .harold-alt, .harold-numbering").length,
 			elements: document.querySelectorAll("body *").length - document.querySelectorAll("iframe[src^='chrome-extension://']").length
 		}));
 		expect(after.surrogates).toBe(0);

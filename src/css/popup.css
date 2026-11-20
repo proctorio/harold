@@ -1,7 +1,6 @@
-/* Popup player, styled with the RDS tokens defined in common.css. The
+/* Popup player, styled with the design tokens defined in common.css. The
    popup window itself is the card: secondary-surface fill with space-16
-   padding, sections separated by space-8, matching the extension-popup
-   shell spec. */
+   padding, sections separated by space-8. */
 
 body {
   margin: 0;
@@ -32,7 +31,7 @@ body {
   vertical-align: top;
 }
 
-/* Transport buttons: outlined RDS buttons. Play and pause, the primary
+/* Transport buttons: outlined buttons. Play and pause, the primary
    actions, are the filled variant. */
 .button-1 {
   cursor: pointer;
@@ -68,8 +67,8 @@ body {
    currentColor in place of its icon, so the transport row never shifts and
    the colors track theme and forced-colors automatically. Under reduced
    motion the global animation collapse (common.css) leaves it as a static
-   partial ring, which still reads as a visible loading indicator
-   (accessibility spec: no animated progress for users who opted out). */
+   partial ring, which still reads as a visible loading indicator without
+   animating. */
 .button-1.loading {
   position: relative;
   /* The icon glyph is the button's own text (the material-icons class sits
@@ -117,12 +116,10 @@ body {
    applyPopupWidth); the transcript just fills it. Neither may carry a
    viewport-based clamp: Chrome sizes the popup window to the document's
    intrinsic width, and any 100vw-derived max-width collapses that to
-   whatever tiny size the window opened at, so it never grows (this shipped
-   once and the playing popup rendered ~100px wide in the field). A
-   fixed-width popup is the design system's own convention for
-   browser-chrome surfaces (RDS STYLE.md section 1.7); reflow for narrow
-   viewports and high zoom is served by the tab reading surface, which has
-   no fixed widths. */
+   whatever tiny size the window opened at, so it never grows (the playing
+   popup then renders about 100px wide). Reflow for narrow viewports and
+   high zoom is served by the tab reading surface, which has no fixed
+   widths. */
 body.is-popup #highlight {
   height: 300px;
 }
@@ -138,8 +135,8 @@ body.is-popup #highlight {
   box-sizing: border-box;
 }
 /* The active paragraph carries a border in addition to the background so
-   the playing position is not conveyed by color alone (accessibility spec:
-   do not convey state by color alone). Inline borders do not shift layout. */
+   the playing position is not conveyed by color alone. Inline borders do
+   not shift layout. */
 #highlight span.active {
   background-color: var(--highlight-active-bg);
   color: var(--highlight-active-text);

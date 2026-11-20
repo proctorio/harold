@@ -36,6 +36,6 @@ jobs:
         run: |
           npm run package
           ver="$(node -p "require('./src/manifest.json').version")"
-          unzip -q "build/herald-${ver}.zip" -d build/unpacked
+          unzip -q "build/harold-${ver}.zip" -d build/unpacked
           bash scripts/audit-remote-code.sh build/unpacked
           bash scripts/verify-manifest.sh build/unpacked/manifest.json

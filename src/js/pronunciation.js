@@ -11,9 +11,8 @@
 // which operate on display text; speech.js applies them at the last moment
 // before the engine (see makePlayback).
 
-// "Prock Torio" was picked by ear against the Windows en-US voices using
-// tools/pronunciation-lab.html; the k spelling stops engines from matching
-// the dictionary word "proctor" and spelling out the leftover "io".
+// In "Prock Torio", the k spelling stops engines from matching the
+// dictionary word "proctor" and spelling out the leftover "io".
 const corrections = [
 	{pattern: /proctorio/gi,
 		spokenAs: "Prock Torio"},

@@ -2,17 +2,17 @@ import { brapi } from "./brapi.js";
 import { defaults, getSettings, getSetting, selectSpeechVoice, labelMacVoices, detectTextLanguage, isGoogleNative, isChromeOSNative } from "./defaults.js";
 import { applyPronunciations } from "./pronunciation.js";
 
-// Lockdown reads (WI-B): text a Proctorio lockdown build sends over the
-// lockdown channel, spoken by the service worker with chrome.tts. Herald gets
+// Lockdown reads: text a Proctorio lockdown build sends over the
+// lockdown channel, spoken by the service worker with chrome.tts. Harold gets
 // the text in the message and never touches the exam page: no script, no
 // player frame, no highlighting. The student's own voice settings apply,
 // limited to local voices so exam text never leaves the device.
 //
 // The service worker can sleep in the middle of a read, so whether a lockdown
 // read is playing lives in session storage, not in memory. That is what lets
-// the lockdown's stop, and Herald's own stop and pause, find the read after a
+// the lockdown's stop, and Harold's own stop and pause, find the read after a
 // restart. Only a lockdown read is ever stopped this way: with no record,
-// Herald's own page reading is left alone.
+// Harold's own page reading is left alone.
 const STATE_KEY = "lockdownRead";
 
 // A lockdown read is at most 10000 characters and ends well within this even at
@@ -26,7 +26,14 @@ const START_GRACE_MS = 10 * 1000;
 
 const FINAL_EVENTS = ["end", "error", "interrupted", "cancelled"];
 
-// Bumped by every claimed read, by every stop from Herald's own controls, and
+// chrome.tts lists no local voice until a moment after the first voice lookup
+// of a browser session, so the first lockdown read of a session could fail
+// with error_no_voice while later ones spoke. A read looks again this often,
+// for this long, before it gives up.
+const VOICE_RETRY_MS = 250;
+const VOICE_WAIT_MS = 3000;
+
+// Bumped by every claimed read, by every stop from Harold's own controls, and
 // by a lockdown stop for the claimed read's tab. A read checks it before and
 // after writing its record, so such a stop, or a newer read, that arrives at
 // any point before it speaks cancels it.
@@ -65,15 +72,29 @@ export async function startLockdownRead(text, {tabId = null, seq = claimLockdown
 {
 	const settings = await getSettings();
 	const lang = await detectTextLanguage(text) || uiLanguage();
-	const voices = labelMacVoices(await new Promise(f => brapi.tts.getVoices(f)) || [], (await brapi.runtime.getPlatformInfo()).os);
-	const voice = selectSpeechVoice(voices, {
-		voiceName: settings.voiceName,
-		lang,
-		preferredVoices: (await getSetting("preferredVoices")) || {},
-		localOnly: true
-	});
-	if (!voice) throw new Error(JSON.stringify({code: "error_no_voice",
-																																													lang}));
+	const os = (await brapi.runtime.getPlatformInfo()).os;
+	const preferredVoices = (await getSetting("preferredVoices")) || {};
+	const deadline = Date.now() + VOICE_WAIT_MS;
+	let voice = null;
+	for (;;)
+	{
+		const voices = labelMacVoices(await new Promise(f => brapi.tts.getVoices(f)) || [], os);
+		voice = selectSpeechVoice(voices, {voiceName: settings.voiceName,
+																																					lang,
+																																					preferredVoices,
+																																					localOnly: true});
+
+		// a stop or a newer read ends the wait
+		if (voice || seq != requestSeq || Date.now() >= deadline) break;
+		await new Promise(f => setTimeout(f, VOICE_RETRY_MS));
+	}
+	if (!voice)
+	{
+		// a read stopped while it waited for a voice ends quietly
+		if (seq != requestSeq) return;
+		throw new Error(JSON.stringify({code: "error_no_voice",
+																																		lang}));
+	}
 	const rate = (await getSetting("rate" + (settings.voiceName || ""))) || defaults.rate;
 
 	// these voices don't pause reliably, so the player stops them instead
@@ -120,8 +141,8 @@ export async function startLockdownRead(text, {tabId = null, seq = claimLockdown
 
 // Stops a lockdown read. With a tabId (the lockdown's stop) it stops only a
 // read that came from that tab, whether still in flight or speaking; with none
-// (Herald's own controls) it stops any lockdown read. Returns false, and stops
-// nothing, when there is no such read, so Herald's own reading survives a
+// (Harold's own controls) it stops any lockdown read. Returns false, and stops
+// nothing, when there is no such read, so Harold's own reading survives a
 // lockdown stop.
 export function stopLockdownRead(tabId = null)
 {

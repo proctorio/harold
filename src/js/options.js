@@ -185,13 +185,13 @@ import { voices$ } from "./tts-engines.js";
 		});
 
 	// The displayed value collapses the window choice to the popup while
-	// exam-safe mode is on (milestone M5); the stored preference is kept.
+	// exam-safe mode is on; the stored preference is kept.
 	rxjs.combineLatest([observeSetting("showHighlighting"), observeSetting("examSafeMode"), domReadyPromise])
 		.subscribe(([showHighlighting, examSafeMode]) => byId("show-highlighting").value = String(effectiveShowHighlighting(showHighlighting || defaults.showHighlighting, examSafeMode)));
 
 	// Link announcements are opt-in: inside running prose they arrive every
-	// few words (owner decision 2026-09-25). Buttons and icon-only controls
-	// are always announced, so they have no option.
+	// few words. Buttons and icon-only controls are always announced, so they
+	// have no option.
 	domReadyPromise
 		.then(() =>
 		{
@@ -207,7 +207,7 @@ import { voices$ } from "./tts-engines.js";
 			byId("announce-links").checked = Boolean(announceLinks);
 		});
 
-	// exam-safe mode (milestone M5): reads the active tab only, never opens
+	// exam-safe mode: reads the active tab only, never opens
 	// windows, and keeps overlay announcements on.
 	domReadyPromise
 		.then(() =>
@@ -379,10 +379,9 @@ import { voices$ } from "./tts-engines.js";
 		return a.voiceName.localeCompare(b.voiceName);
 	}
 
-	// The saved confirmation appears for a moment next to the buttons. The
-	// design system defines no motion, so this is an instant show and hide
-	// in both motion preferences (reduced motion gets the identical
-	// treatment by construction).
+	// The saved confirmation appears for a moment next to the buttons, as an
+	// instant show and hide with no motion, so reduced motion needs no
+	// separate treatment.
 	function showConfirmation()
 	{
 		const check = document.querySelector(".green-check");

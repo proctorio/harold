@@ -95,7 +95,7 @@ export function makeChrome()
 		},
 
 		runtime: {
-			id: "herald-test",
+			id: "harold-test",
 
 			/**
 			 * @description Returns the extension manifest fixture.
@@ -105,7 +105,7 @@ export function makeChrome()
 			getManifest()
 			{
 				return { version: "0.0.0",
-													name: "Herald Test" };
+													name: "Harold Test" };
 			},
 
 			/**
@@ -116,7 +116,7 @@ export function makeChrome()
 			 */
 			getURL(path)
 			{
-				return "chrome-extension://herald-test/" + path;
+				return "chrome-extension://harold-test/" + path;
 			},
 
 			/**
@@ -130,7 +130,7 @@ export function makeChrome()
 			 */
 			sendMessage(message, respond)
 			{
-				const promise = dispatch(message, { id: "herald-test" });
+				const promise = dispatch(message, { id: "harold-test" });
 				if (respond)
 				{
 					promise.then(result => respond(result)).catch(() => null);
@@ -302,7 +302,7 @@ export function makeChrome()
 			},
 
 			// In-memory area that, like Chrome's, outlives a service worker restart
-			// but not a browser restart. Promise form only, as Herald uses it.
+			// but not a browser restart. Promise form only, as Harold uses it.
 			session: {
 				/**
 				 * @description Reads keys from the session store.

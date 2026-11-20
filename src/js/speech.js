@@ -252,7 +252,7 @@ export function Speech(texts, options)
 						}
 						break;
 					case "interrupted":
-						// something other than Herald stopped the speech: park on this chunk,
+						// something other than Harold stopped the speech: park on this chunk,
 						// and play() will speak it again from its start
 						playbackState$.next("paused");
 						break;
@@ -349,7 +349,7 @@ export function Speech(texts, options)
 
 	function makePlaybackLegacy(text) 
 	{
-		// set when the engine reports that something other than Herald ended the speech
+		// set when the engine reports that something other than Harold ended the speech
 		let interrupted = false;
 		
 		return playbackState$.pipe(

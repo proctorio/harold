@@ -1,0 +1,30 @@
+{
+	"names": ["herald"],
+	"allow": [
+		{
+			"files": ["FORK.md"],
+			"text": "Everything is now Herald.",
+			"why": "Dated note: the 2026-09-08 rename from Lectern."
+		},
+		{
+			"files": ["FORK.md"],
+			"text": "carry the \"Herald Beta\" name",
+			"why": "Dated row: the 2026-08-18 first publish of the Beta listing."
+		},
+		{
+			"files": ["FORK.md"],
+			"text": "shipped as \"Herald: Text to",
+			"why": "Dated note: the 2026-11-03 rename from Herald."
+		},
+		{
+			"files": ["FORK.md"],
+			"text": "published under the Herald name",
+			"why": "Dated note: the 2026-11-03 rename from Herald."
+		},
+		{
+			"files": ["README.md"],
+			"text": "Harold was previously named Herald.",
+			"why": "One line for readers who know the old name."
+		}
+	]
+}

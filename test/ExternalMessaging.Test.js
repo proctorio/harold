@@ -1,5 +1,5 @@
 /**
- * @description The lockdown channel (decision D8): which extensions Herald
+ * @description The lockdown channel (decision D8): which extensions Harold
  * answers, and the one structured answer each of their messages gets back.
  * Lockdown builds are known only by the SHA-256 hash of their IDs, so these
  * tests add the hash of an ID generated for this run to the list. No lockdown
@@ -55,7 +55,7 @@ function fromExtension(id)
 }
 
 /**
- * @description The answer Herald gives a lockdown build whose message it
+ * @description The answer Harold gives a lockdown build whose message it
  * refuses.
  *
  * @param {string} code - The error code.

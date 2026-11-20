@@ -14,14 +14,14 @@ resources:
     - repository: templates
       type: git
       name: Plumbing/core-templates
-    - repository: herald
+    - repository: harold
       type: git
-      name: Open/herald
+      name: Open/harold
 
 stages:
 - template: stages/sync/sync.yml@templates  # Template reference
   parameters:
-    checkout: herald
+    checkout: harold
     # GitHub-side merges (community patches, dependency bumps) are release
     # candidates: the import commit carries no [skip ci], so version-pack
     # runs on it and the release queues at the normal approval gate.

@@ -135,8 +135,7 @@ export var contentHandlers = [
 		{
 			// Quiz surfaces only. Ordinary course pages (wiki, files, pages)
 			// keep the default handler and activeTab, with no permission prompt.
-			// New Quizzes launched through assignment URLs are a known gap for
-			// the live Canvas pass in the QA matrix.
+			// New Quizzes launched through assignment URLs are not matched yet.
 			return (/^https:\/\/[^/]+\.instructure\.com\//).test(url) &&
 				(/\/(quizzes|assessments)([#/?]|$|\/)/).test(url);
 		},
@@ -146,10 +145,9 @@ export var contentHandlers = [
 		// activeTab grant already covers: no permission prompt, no frame
 		// lookup. Only a page that actually embeds the New Quizzes tool frame
 		// (cross-origin, so outside activeTab) needs the optional permissions.
-		// Gating every quiz URL made Classic quizzes unreadable without a
-		// prompt a locked-down exam may never allow (live Canvas pass,
-		// 2026-09-25). The probe runs in the top frame, which activeTab
-		// covers, and only reads iframe attributes.
+		// Gating every quiz URL would make Classic quizzes unreadable without
+		// a prompt a locked-down exam may never allow. The probe runs in the
+		// top frame, which activeTab covers, and only reads iframe attributes.
 		needsFrames: function(tab)
 		{
 			return brapi.scripting.executeScript({

@@ -16,7 +16,7 @@ const LOCKDOWN_HASHES_ANCHOR = "export const LOCKDOWN_ID_HASHES = Object.freeze(
 
 // The lockdown stub roles for the lockdown channel tests. The hash of the
 // "allowed" stub's ID goes into the test copy's lockdown list; "unlisted" is
-// any other extension, which Chrome delivers to Herald (ids "*") and Herald
+// any other extension, which Chrome delivers to Harold (ids "*") and Harold
 // must leave unanswered.
 const STUB_ROLES = ["allowed", "unlisted"];
 

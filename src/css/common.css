@@ -1,14 +1,3 @@
-/* Herald design foundation, derived from the Roos Design System (RDS).
-   Primitive and semantic custom properties below mirror the RDS web bundle
-   token names and values so the extension pages read as the same family as
-   the company's other surfaces. Light values live on :root; dark mode is
-   the same token names re-resolved under body.dark-mode (the class the
-   pages toggle), so component rules never branch on theme themselves.
-
-   Project-local extensions to RDS are marked "project-local" where they
-   occur: RDS has no slider, transcript, or reading-highlight spec, so those
-   roles are composed from the existing primitives. */
-
 :root {
   /* Primitives */
   --white: #fff;
@@ -48,9 +37,7 @@
   --text-disabled: var(--slate-400);
   --text-info:     var(--blue-700);
   --text-base:     var(--white);
-  /* Errors sit outside the RDS token set (no error ramp is published for
-     this surface); values are the AA-verified pair the accessibility pass
-     established: 7.3:1 on white, 7:1 on the dark card. */
+  /* Error text: 7.3:1 on white; the dark value is 7:1 on the dark card. */
   --text-error: #b00020;
 
   /* Semantic: backgrounds */
@@ -70,9 +57,8 @@
   --background-success-hover:   var(--green-800);
   --background-success-pressed: var(--green-900);
 
-  /* project-local: reading-highlight role for the playing paragraph. RDS
-     has no text-highlight token; the success hue family keeps it in the
-     system. slate-900 text on green-200 is 12:1. */
+  /* Reading highlight for the playing paragraph, from the success hue
+     family. slate-900 text on green-200 is 12:1. */
   --highlight-active-bg:   var(--green-200);
   --highlight-active-text: var(--slate-900);
 
@@ -114,13 +100,13 @@
   --shadow-sm: 0px 1px 3px 0px rgba(40,40,40,.08), 0px 1px 2px 0px rgba(40,40,40,.05);
   --shadow-xl: 0px 12px 16px -4px rgba(40,40,40,.1), 0px 4px 6px -2px rgba(40,40,40,.03);
 
-  /* Focus ring, verbatim from the live RDS bundle. */
+  /* Focus ring */
   --focus-outline: 2px solid var(--slate-800);
 }
 
 /* Dark mode: only tokens whose values change; everything else inherits the
-   light value per the RDS convention. The class rides on body, so every
-   token consumer (all inside body) re-resolves. */
+   light value. The class rides on body, so every token consumer (all inside
+   body) re-resolves. */
 .dark-mode {
   color-scheme: dark;
 
@@ -145,7 +131,7 @@
   --background-success-hover:   var(--green-200);
   --background-success-pressed: #d3fddd;
 
-  /* project-local reading highlight, dark: white text on green-900 is 12:1 */
+  /* reading highlight, dark: white text on green-900 is 12:1 */
   --highlight-active-bg:   var(--green-900);
   --highlight-active-text: var(--white);
 
@@ -191,7 +177,7 @@ body {
   color: var(--text-default);
 }
 
-/* Focus visibility (WCAG 2.2 focus appearance): the RDS ring. slate-800 is
+/* Focus visibility (WCAG 2.2 focus appearance): slate-800 is
    15.4:1 on white and 14:1 on the base surface; slate-200 is 12.5:1 on the
    dark base surface and 9.6:1 on the dark card. */
 :focus-visible {
@@ -199,11 +185,9 @@ body {
   outline-offset: 2px;
 }
 
-/* Reduced motion (accessibility spec: respect prefers-reduced-motion, no
-   animated progress indicators for users who opted out). The design system
-   itself defines no transitions; this collapses the few remaining
-   animations (spinner, scroll) to a single imperceptible frame so their
-   end events still fire. */
+/* Reduced motion: no animated progress indicators for users who opted out.
+   This collapses the few animations (spinner, scroll) to a single
+   imperceptible frame so their end events still fire. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -215,9 +199,8 @@ body {
   }
 }
 
-/* Forced colors / OS high contrast (accessibility spec: respect OS high
-   contrast mode). System color keywords track whatever palette the user
-   chose; hardcoded hex values do not. */
+/* Forced colors / OS high contrast: system color keywords track whatever
+   palette the user chose; hardcoded hex values do not. */
 @media (forced-colors: active) {
   :focus-visible,
   .dark-mode :focus-visible {

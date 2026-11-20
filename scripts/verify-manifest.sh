@@ -57,7 +57,7 @@ else:
 
 if "oauth2" in m:
     fail("manifest contains an 'oauth2' block. The upstream client_id belongs to "
-         "the upstream author. Delete the whole block. Herald has no sign-in.")
+         "the upstream author. Delete the whole block. Harold has no sign-in.")
 else:
     ok("no 'oauth2' block")
 
@@ -85,7 +85,7 @@ else:
 version = str(m.get("version", ""))
 if version.startswith("2."):
     warn(f"version {version} looks inherited from the upstream 2.x line. "
-         "Reset to 1.0.0 for the first Herald release.")
+         "Reset to 1.0.0 for the first Harold release.")
 elif version:
     ok(f"version {version}")
 
@@ -104,8 +104,8 @@ FORBIDDEN = {
     "webRequestBlocking": "MV2 only and forbidden here",
     "declarativeNetRequest": "no network rules should ship",
     "declarativeNetRequestWithHostAccess": "no network rules should ship",
-    "identity": "no sign-in in Herald",
-    "identity.email": "no sign-in in Herald",
+    "identity": "no sign-in in Harold",
+    "identity.email": "no sign-in in Harold",
     "history": "not needed, and a red flag in exam contexts",
     "cookies": "not needed",
     "management": "not needed, and reads as extension surveillance",
@@ -141,7 +141,7 @@ if "activeTab" in perms:
 for p in perms:
     if p not in FORBIDDEN:
         warn(f"permission {p!r} present. Confirm a live code path uses it and "
-             "that it is justified in docs/herald/PERMISSIONS.md.")
+             "that it is justified in docs/harold/PERMISSIONS.md.")
 
 # ----------------------------------------------------- content script shape
 
@@ -170,18 +170,18 @@ if isinstance(csp, dict):
 
 # ------------------------------------------------ external messaging surface
 
-# The lockdown channel (docs/herald/LOCKDOWN-CHANNEL.md). The lockdown build
+# The lockdown channel (docs/harold/LOCKDOWN-CHANNEL.md). The lockdown build
 # IDs may not appear in plain text, so the manifest admits every extension
-# (ids "*") and Herald answers only IDs whose hash it knows. A matches entry
+# (ids "*") and Harold answers only IDs whose hash it knows. A matches entry
 # would open the channel to web pages; a plain ID list would publish lockdown
 # IDs and lock out every build it leaves off.
 ec = m.get("externally_connectable")
 if not isinstance(ec, dict):
     fail("externally_connectable is missing. Declare it explicitly as "
-         "{\"ids\": [\"*\"]} (see docs/herald/LOCKDOWN-CHANNEL.md).")
+         "{\"ids\": [\"*\"]} (see docs/harold/LOCKDOWN-CHANNEL.md).")
 else:
     if "matches" in ec:
-        fail(f"externally_connectable.matches lets web pages message Herald: "
+        fail(f"externally_connectable.matches lets web pages message Harold: "
              f"{ec['matches']!r}. No web page may connect.")
     if ec.get("ids") != ["*"]:
         fail(f"externally_connectable.ids must be exactly [\"*\"], found "
@@ -203,7 +203,7 @@ def section(title, items, prefix):
         for it in items:
             print(f"{prefix} {it}")
 
-print("Herald manifest verification")
+print("Harold manifest verification")
 print(f"target: {path}")
 
 section("PASS", oks, "  ok:")

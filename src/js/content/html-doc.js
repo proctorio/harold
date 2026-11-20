@@ -1,8 +1,8 @@
-var heraldDoc = new function()
+var haroldDoc = new function()
 {
 	var self = this;
 
-	this.ignoreTags = "select, textarea, button, label, audio, video, dialog, embed, menu, nav, noframes, noscript, object, script, style, svg, aside, footer, #footer, .no-herald, [aria-hidden=true]";
+	this.ignoreTags = "select, textarea, button, label, audio, video, dialog, embed, menu, nav, noframes, noscript, object, script, style, svg, aside, footer, #footer, .no-harold, [aria-hidden=true]";
 
 	this.getCurrentIndex = function()
 	{
@@ -45,8 +45,8 @@ var heraldDoc = new function()
 	};
 
 	// jQuery's :visible, byte for byte: the element consumes layout boxes.
-	// Extraction decisions must not drift from the years of upstream behavior
-	// built on this exact test.
+	// What extraction reads must not drift from the years of upstream behavior
+	// built on this exact check.
 	function isVisible(elem)
 	{
 		return Boolean(elem.offsetWidth || elem.offsetHeight || elem.getClientRects().length);
@@ -68,8 +68,8 @@ var heraldDoc = new function()
 		// at the low threshold, untrimmed. Short prompts like "2 + 2 =" fall
 		// under the article threshold, and the outlier trim below exists to
 		// shed page chrome around a long article: on a Canvas classic quiz the
-		// instructions paragraph was the outlier and every question after it
-		// was cut (live Canvas pass, 2026-09-25).
+		// instructions paragraph is the outlier, so every question after it
+		// would be cut.
 		var isQuiz = hasChoiceGroups();
 		if (countChars < 1000 || isQuiz)
 		{
@@ -100,7 +100,7 @@ var heraldDoc = new function()
 		}
 
 		// collect the elements to be read. No marker class is added: extraction
-		// must leave the page DOM exactly as it found it (docs/herald/04).
+		// must leave the page DOM exactly as it found it.
 		var toRead = [];
 		for (var i = 0; i < textBlocks.length; i++)
 		{
@@ -232,7 +232,7 @@ var heraldDoc = new function()
 		}
 		finally
 		{
-			for (const surrogate of elem.querySelectorAll(".herald-numbering, .herald-alt")) surrogate.remove();
+			for (const surrogate of elem.querySelectorAll(".harold-numbering, .harold-alt")) surrogate.remove();
 			for (const span of roleSpans) span.remove();
 			for (const entry of hidden) restoreDisplay(entry);
 		}
@@ -256,24 +256,23 @@ var heraldDoc = new function()
 		if (alt)
 		{
 			var span = document.createElement("span");
-			span.className = "herald-alt";
+			span.className = "harold-alt";
 			span.textContent = " " + alt + " ";
 			img.after(span);
 		}
 	}
 
 	// Links and buttons are announced screen-reader style after their text
-	// ("Syllabus, link", "Submit, button"; HERALD-6/7/8, owner decision
-	// 2026-09-25), and a control with no visible text reads its accessible
-	// label instead ("Flag question, button" for an icon-only button). A
-	// temporary span carries the announcement and is removed in the same
-	// cleanup pass as the other surrogates (the span is returned so cleanup
-	// can remove exactly what was added). Inputs have no text content, so
-	// their span goes after them and carries the value too.
+	// ("Syllabus, link", "Submit, button"), and a control with no visible
+	// text reads its accessible label instead ("Flag question, button" for an
+	// icon-only button). A temporary span carries the announcement and is
+	// removed in the same cleanup pass as the other surrogates (the span is
+	// returned so cleanup can remove exactly what was added). Inputs have no
+	// text content, so their span goes after them and carries the value too.
 	// Links with visible text are announced only when the reader opts in
 	// (settings, "Announce links", off by default): inside running prose they
-	// arrive every few words (774 on one Wikipedia article). A control with
-	// no visible text is always announced, or it would say nothing at all.
+	// arrive every few words. A control with no visible text is always
+	// announced, or it would say nothing at all.
 	var announceLinks = false;
 
 	async function readAnnounceLinks()
@@ -301,7 +300,7 @@ var heraldDoc = new function()
 		if (role == "link" && visibleText && !announceLinks) return null;
 
 		var span = document.createElement("span");
-		span.className = "herald-role";
+		span.className = "harold-role";
 		if (isInput)
 		{
 			span.textContent = " " + label + ", " + role + " ";
@@ -319,7 +318,7 @@ var heraldDoc = new function()
 	function makeNumberingSpan(number)
 	{
 		var span = document.createElement("span");
-		span.className = "herald-numbering";
+		span.className = "harold-numbering";
 		span.textContent = number + ". ";
 
 		return span;
@@ -347,7 +346,7 @@ var heraldDoc = new function()
 				// nested choice fieldsets: a label already numbered by an outer
 				// fieldset pass is skipped, so numbering never double-applies
 				return isChoiceLabel(label) && isVisible(label) &&
-					!label.querySelector(":scope > .herald-numbering");
+					!label.querySelector(":scope > .harold-numbering");
 			})
 			.forEach(function(label, index)
 			{

@@ -1,5 +1,5 @@
 /**
- * Fails when a Proctorio lockdown extension ID appears in plain text. Herald
+ * Fails when a Proctorio lockdown extension ID appears in plain text. Harold
  * carries only SHA-256 hashes of those IDs (src/js/lockdown-ids.js), so this
  * check carries no ID either: it hashes every 32-letter a-p run in every file
  * under the target, and every 32-letter window of a longer run, and compares
@@ -11,6 +11,10 @@
  *
  * Run against dist/ before every store upload; tools/package.js runs it on the
  * package it builds. Exit 0 = clean. Exit 1 = findings. Exit 2 = usage error.
+ *
+ * To add a lockdown build to src/js/lockdown-ids.js, hash its ID
+ * (printf %s <id> | shasum -a 256) and name the build, never the ID, in the
+ * comment beside the hash.
  */
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";

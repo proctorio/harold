@@ -23,7 +23,7 @@ domReady().then(function()
 getSettings(["showHighlighting", "sourceTabId", "examSafeMode"]).then(async settings =>
 {
 	// Exam-safe mode never opens windows, so the popout path is skipped and
-	// highlighting stays in the popup (milestone M5).
+	// highlighting stays in the popup.
 	if (effectiveShowHighlighting(settings.showHighlighting, settings.examSafeMode) == 2 && queryString.isPopup)
 	{
 		await popout(settings.sourceTabId);
@@ -92,10 +92,9 @@ async function init()
 
 	// Clicking the toolbar icon IS the user's explicit read action (and the
 	// only thing that grants page access, via activeTab), so reading starts
-	// at once, as upstream always did. Decision D7 removed this; testers
-	// took the idle popup and the empty popout window for a broken
-	// extension, so D7 is reversed (2026-09-24). popup.html loaded any
-	// other way, for example as a plain tab, stays idle.
+	// at once, as upstream always did: an idle popup or an empty popout
+	// window looks like a broken extension. popup.html loaded any other way,
+	// for example as a plain tab, stays idle.
 	if (isToolbarLaunch())
 	{
 		const {state} = await bgPageInvoke("getPlaybackState");
@@ -189,9 +188,9 @@ async function updateButtons()
 	setShown(btnPlay, state == "PAUSED" || state == "STOPPED");
 
 	// The play button resumes while paused, so its accessible name must
-	// track that behavior change (accessibility spec: do not label a button
-	// "play" and change its behavior to pause/resume without changing the
-	// accessible name). Only write the attribute when it actually changes.
+	// track that behavior change: a button named "play" must not resume
+	// without its name saying so. Only write the attribute when it actually
+	// changes.
 	const playLabel = brapi.i18n.getMessage(state == "PAUSED" ? "popup_resume_label" : "popup_play_label");
 	if (btnPlay.getAttribute("aria-label") != playLabel) btnPlay.setAttribute("aria-label", playLabel);
 
@@ -241,7 +240,7 @@ function updateHighlighting(speech)
 		// that chunk, and the seek path slices playback at the nearest
 		// sentence boundary at or before that offset. The spans are keyboard
 		// actionable (role=button, tabindex, Enter and Space reusing the
-		// click path) per the accessibility spec's keyboard-only requirement.
+		// click path), so keyboard-only users can seek too.
 		let paragraphNumber = 0;
 		for (const entry of mapParagraphs(speech.texts))
 		{
@@ -510,8 +509,7 @@ function updateSizeButtons(settings)
 
 // The toolbar popup window follows an explicit width set on BOTH html and
 // body: Chrome's popup auto-resize only ever grows intrinsic widths (height
-// shrinks fine, width ratchets; verified against a real popup via
-// chrome.action.openPopup), and a definite width on the html element is
+// shrinks fine, width ratchets), and a definite width on the html element is
 // what releases the ratchet so the window also shrinks. The body is
 // border-box (popup.css), so the window width equals the value set here:
 // the configured window size while the transcript shows, a compact

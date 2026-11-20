@@ -1,9 +1,9 @@
-var heraldDoc = (function()
+var haroldDoc = (function()
 {
-	if (document.querySelector(".kix-canvas-tile-content > svg")) return new SvgHeraldDoc();
-	if (document.querySelector(".kix-paragraphrenderer")) return new LegacyHeraldDoc();
+	if (document.querySelector(".kix-canvas-tile-content > svg")) return new SvgHaroldDoc();
+	if (document.querySelector(".kix-paragraphrenderer")) return new LegacyHaroldDoc();
 
-	return new AddonHeraldDoc();
+	return new AddonHaroldDoc();
 })();
 
 async function altGetTexts()
@@ -22,7 +22,7 @@ async function altGetTexts()
 	return text.split(/\s*\r?\n\s*/);
 }
 
-function AddonHeraldDoc()
+function AddonHaroldDoc()
 {
 	// Docs in this mode cannot be read without the upstream add-on, which this
 	// fork does not ship. Fall back to model-chunk extraction when available.
@@ -36,7 +36,7 @@ function AddonHeraldDoc()
 	};
 }
 
-function LegacyHeraldDoc()
+function LegacyHaroldDoc()
 {
 	var viewport = document.querySelector(".kix-appview-editor");
 	var pages = Array.from(document.querySelectorAll(".kix-page"));
@@ -181,7 +181,7 @@ function LegacyHeraldDoc()
 	}
 }
 
-function SvgHeraldDoc()
+function SvgHaroldDoc()
 {
 	var currentPageMarker, currentPageNumber;
 

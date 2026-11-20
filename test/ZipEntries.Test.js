@@ -32,7 +32,7 @@ describe("zipEntries", () =>
 
 	beforeAll(() =>
 	{
-		root = mkdtempSync(join(tmpdir(), "herald-zip-"));
+		root = mkdtempSync(join(tmpdir(), "harold-zip-"));
 		mkdirSync(join(root, "js", "content"), { recursive: true });
 		mkdirSync(join(root, "_locales", "en"), { recursive: true });
 		writeFileSync(join(root, "manifest.json"), "{}");

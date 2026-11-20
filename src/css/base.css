@@ -1,6 +1,5 @@
 /* Shared page scaffold for the languages and shortcuts pages, styled with
-   the RDS tokens defined in common.css (which replaced the earlier
-   Bootstrap-metric rules from decision D14). */
+   the design tokens defined in common.css. */
 
 *,
 *::before,

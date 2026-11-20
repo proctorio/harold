@@ -198,7 +198,7 @@ function seek(n, offset)
 }
 
 /**
- * OVERLAY ANNOUNCEMENTS (finding F6, milestone M5)
+ * OVERLAY ANNOUNCEMENTS
  * Speaks an exam intervention through the local browser engine, pausing the
  * active document first and resuming it afterwards. Overlapping
  * announcements serialize through a promise queue so a second overlay can

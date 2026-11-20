@@ -1,4 +1,4 @@
-var heraldDoc = new function()
+var haroldDoc = new function()
 {
 	var scroller = document.querySelector(".punch-filmstrip-scroll");
 	var autoFlip;

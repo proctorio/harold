@@ -2,9 +2,8 @@ import { brapi } from "./brapi.js";
 import { LOCKDOWN_ID_HASHES } from "./lockdown-ids.js";
 import { sha256Hex } from "./sha256.js";
 
-// The lockdown channel (decision D8, docs/herald/LOCKDOWN-CHANNEL.md). A
-// Proctorio lockdown build sends {v, type, payload?} with
-// runtime.sendMessage(heraldId, message) and gets exactly one synchronous
+// The lockdown channel. A Proctorio lockdown build sends {v, type, payload?}
+// with runtime.sendMessage(haroldId, message) and gets exactly one synchronous
 // answer: {v, ok: true, type, ...} or {v, ok: false, error: {code}}. Any other
 // extension gets no answer at all. The listener never throws and never touches
 // a page. Web pages cannot reach it: externally_connectable has no matches.
@@ -17,10 +16,10 @@ const EXTENSION_ID = /^[a-p]{32}$/u;
 // truncates a longer selection before sending.
 export const READ_SELECTION_MAX_LENGTH = 10000;
 
-// One entry per message type. The remaining feature types (announce,
-// examState, getState) each arrive with their own work item; until then they
-// answer unknown_type, which is also what an older Herald answers, so the
-// lockdown side can gate on the hello types list either way.
+// One entry per message type. The other feature types (announce, examState,
+// getState) are not handled yet: they answer unknown_type, which is also what
+// an older Harold answers, so the lockdown side can gate on the hello types
+// list either way.
 const messageHandlers = {
 	hello: {
 		validate: payload => payload === undefined,
@@ -28,7 +27,7 @@ const messageHandlers = {
 																		types: MESSAGE_TYPES})
 	},
 
-	// Speaks text the student selected in the exam (WI-B). Herald reads the text
+	// Speaks text the student selected in the exam. Harold reads the text
 	// in the message and never the tab; tabId only ties the read to its tab, so
 	// a stop for that tab can find it.
 	readSelection: {
@@ -57,7 +56,7 @@ export function isLockdownSender(sender)
 }
 
 // The answer for a lockdown build, or null for any other sender: no refusal,
-// no error code, nothing that tells an unknown extension what Herald accepts.
+// no error code, nothing that tells an unknown extension what Harold accepts.
 // actions carries what readSelection and stop do; events.js provides them.
 export function handleExternalMessage(message, sender, actions = {})
 {

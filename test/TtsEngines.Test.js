@@ -39,7 +39,7 @@ function seedVoices()
 
 /**
  * @description Delivers the final event chrome.tts sends an utterance when a stop()
- * or speak() that did not come from Herald's engine ends it.
+ * or speak() that did not come from Harold's engine ends it.
  *
  * @param {Object} utterance - The chrome.tts fake's record of the utterance.
  * @param {string} type - The final event type, interrupted or cancelled.
@@ -444,6 +444,72 @@ describe("voice selection", () =>
 		seedVoices();
 		const voice = await getSpeechVoice(null, "zz");
 		expect(voice).toBeUndefined();
+	});
+});
+
+describe("voice list after a browser start", () =>
+{
+	const LOCAL = { voiceName: "Alpha English Offline",
+																	lang: "en-US",
+																	remote: false };
+	const NETWORK = { voiceName: "Remote English",
+																			lang: "en-US",
+																			remote: true };
+	let spy = null;
+
+	afterEach(() =>
+	{
+		spy?.mockRestore();
+		spy = null;
+	});
+
+	/**
+	 * @description Loads a fresh copy of tts-engines.js whose chrome.tts gives
+	 * these lists to successive lookups (the last one repeats), each a new array
+	 * as the browser gives them.
+	 *
+	 * @param {Array<Array<Object>>} lists - The voice lists, in call order.
+	 * @return {Promise<Object>} - The fresh module.
+	 */
+	function freshEngines(lists)
+	{
+		let call = 0;
+		spy = vi.spyOn(chrome.tts, "getVoices").mockImplementation(callback =>
+		{
+			const list = lists[Math.min(call++, lists.length - 1)].map(voice => ({ ...voice }));
+			if (!callback) return Promise.resolve(list);
+			callback(list);
+
+			return null;
+		});
+		vi.resetModules();
+
+		return import("../src/js/tts-engines.js");
+	}
+
+	it("does not keep an empty list: the next lookup asks again", async() =>
+	{
+		const engines = await freshEngines([[], [LOCAL]]);
+
+		expect(await rxjs.firstValueFrom(engines.voices$)).toEqual([]);
+		expect((await rxjs.firstValueFrom(engines.voices$)).map(voice => voice.voiceName)).toEqual(["Alpha English Offline"]);
+	});
+
+	it("does not keep a list that has only network voices", async() =>
+	{
+		const engines = await freshEngines([[NETWORK], [NETWORK, LOCAL]]);
+
+		await rxjs.firstValueFrom(engines.voices$);
+		expect(await rxjs.firstValueFrom(engines.voices$)).toHaveLength(2);
+	});
+
+	it("keeps a list that has a local voice: later lookups reuse it", async() =>
+	{
+		const engines = await freshEngines([[LOCAL], []]);
+
+		await rxjs.firstValueFrom(engines.voices$);
+		expect(await rxjs.firstValueFrom(engines.voices$)).toHaveLength(1);
+		expect(spy).toHaveBeenCalledTimes(1);
 	});
 });
 

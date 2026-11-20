@@ -48,7 +48,7 @@ describe("lockdown ID audit", () =>
 	{
 		const id = randomExtensionId();
 		const hash = createHash("sha256").update(id).digest("hex");
-		const dir = mkdtempSync(join(tmpdir(), "herald-lockdown-audit-"));
+		const dir = mkdtempSync(join(tmpdir(), "harold-lockdown-audit-"));
 		plant(join(dir, "quoted.js"), `const sender = "${id}";`);
 		plant(join(dir, "deep", "upper.txt"), id.toUpperCase());
 		plant(join(dir, "run.txt"), `abcd${id}ponm`);

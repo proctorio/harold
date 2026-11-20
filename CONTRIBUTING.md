@@ -1,4 +1,4 @@
-# Contributing to Herald
+# Contributing to Harold
 
 Thanks for helping make reading the web aloud better, especially for people
 who rely on it.

@@ -1,4 +1,4 @@
-var heraldDoc = new function()
+var haroldDoc = new function()
 {
 	var viewport, pages;
 

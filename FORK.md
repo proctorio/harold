@@ -2,6 +2,11 @@
 
 Operational record. Not a legal requirement, but keep it current.
 
+> Renamed 2026-11-03: the product previously shipped as "Herald: Text to
+> Speech Reader". Everything is now Harold. The Chrome Web Store extension
+> ids are unchanged (ids are permanent); versions after 1.0.4 up to 1.0.28
+> were published under the Herald name.
+
 > Renamed 2026-09-08: the product previously shipped as "Lectern: Text to
 > Speech Reader" (v1.0.0 through v1.0.4). Everything is now Herald. The
 > Chrome Web Store extension id is unchanged (ids are permanent); versions
@@ -23,8 +28,8 @@ Operational record. Not a legal requirement, but keep it current.
 
 | Field | Value |
 |---|---|
-| Product name | Herald |
-| Repository | https://github.com/proctorio/herald |
+| Product name | Harold |
+| Repository | https://github.com/proctorio/harold |
 | Publisher | Proctor.io Incorporated, 7340 E Main St, Scottsdale, AZ |
 | Chrome Web Store ID (Beta channel) | jnchlbdjpliafjnppcmhfjogpajfejjl. Never change this. |
 | Chrome Web Store ID (Production channel) | FILL IN when the production application is approved. Never change this. |
@@ -34,7 +39,7 @@ Operational record. Not a legal requirement, but keep it current.
 
 - `upstream` is configured as a git remote for cherry-picking.
 - Cherry-pick security and correctness fixes only.
-- Never merge upstream branches wholesale. Upstream carries server dependencies that were deliberately removed (see docs/herald/02-fork-delinking-plan.md).
+- Never merge upstream branches wholesale. Upstream carries server dependencies that were deliberately removed (see docs/harold/02-fork-delinking-plan.md).
 - GitHub defaults a fork's pull request base to the parent repository. Verify the base on every PR.
 
 ## Removed from upstream

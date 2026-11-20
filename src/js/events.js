@@ -35,7 +35,7 @@ registerExternalMessageListener({
 	stop: stopLockdownRead
 });
 
-// A lockdown read replaces whatever Herald is reading. The player is stopped
+// A lockdown read replaces whatever Harold is reading. The player is stopped
 // with a runtime message and its frame left in place: tearing it down would
 // run script in a page, and a lockdown read never touches one. The read is
 // claimed for its tab before that stop, so a lockdown stop for the tab sent
@@ -80,7 +80,7 @@ if (brapi.contextMenus)
 				.catch(handleHeadlessError);
 	});
 
-// Unifies the context-menu path with the popup path (finding F8): when the
+// Unifies the context-menu path with the popup path: when the
 // click came from the top frame of a scriptable tab, route through playTab,
 // whose content script selection path reads only the selection with
 // paragraph structure, MathML handling, and the declared page language
@@ -253,7 +253,7 @@ async function playTab(tabId)
 	const tab = tabId ? await getTab(tabId) : await getActiveTab();
 	if (!tab) throw new Error(JSON.stringify({code: "error_page_unreadable"}));
 
-	// Exam-safe mode reads the active tab only (milestone M5).
+	// Exam-safe mode reads the active tab only.
 	await assertExamSafeTabAllowed(tab);
 
 	const task = currentTask.begin();
@@ -479,7 +479,7 @@ function createPlayerFrame()
 	frame.style.position = "absolute";
 	frame.style.height = "0";
 	frame.style.borderWidth = "0";
-	frame.title = "Herald Player";
+	frame.title = "Harold Player";
 	frame.setAttribute("aria-hidden", "true");
 	document.body.appendChild(frame);
 }

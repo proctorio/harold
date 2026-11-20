@@ -7,7 +7,19 @@ export var browserTtsEngine = brapi.tts ? new BrowserTtsEngine() : (typeof speec
 /**
  * VOICES
  */
-export const voices$ = rxjs.defer(() => browserTtsEngine.getVoices()).pipe(rxjs.shareReplay(1));
+// Until a moment after the first voice lookup of a browser session,
+// chrome.tts can list no voice, or only network voices. Such a list is not
+// kept, so the next lookup asks again instead of failing for the life of this
+// page.
+let keptVoices = null;
+export const voices$ = rxjs.defer(async() =>
+{
+	if (keptVoices) return keptVoices;
+	const voices = await browserTtsEngine.getVoices();
+	if (voices.some(voice => !voice.remote)) keptVoices = voices;
+
+	return voices;
+});
 
 export async function getSpeechVoice(voiceName, lang) 
 {
@@ -60,7 +72,7 @@ interface Options {
 }
 
 interface Event {
-  type: string  // start, end, error, or interrupted: something other than Herald stopped the speech
+  type: string  // start, end, error, or interrupted: something other than Harold stopped the speech
 }
 
 interface Voice {
@@ -79,7 +91,7 @@ export function BrowserTtsEngine()
 	brapi.tts.stop();    // workaround: chrome.tts.speak doesn't work first time on cold start for some reason
 
 	// chrome.tts reports a stop() or a newer speak() as "interrupted" without saying who
-	// made the call. Herald marks the utterances it ends itself and relays only the other
+	// made the call. Harold marks the utterances it ends itself and relays only the other
 	// interrupts, so a stop or speak from elsewhere (another part of the extension, say)
 	// can't leave the player waiting on speech that is gone.
 	let current;
@@ -123,7 +135,7 @@ export function BrowserTtsEngine()
 export function WebSpeechEngine() 
 {
 	var utter;
-	let current;    // the utterance Herald spoke last; see BrowserTtsEngine
+	let current;    // the utterance Harold spoke last; see BrowserTtsEngine
 	this.speak = function(text, options, onEvent)
 	{
 		const utterance = {ours: false};
@@ -144,7 +156,7 @@ export function WebSpeechEngine()
 		{
 			if (event.error == "canceled" || event.error == "interrupted")
 			{
-				// a cancel Herald made stays silent; anyone else's ends this playback
+				// a cancel Harold made stays silent; anyone else's ends this playback
 				if (!utterance.ours) onEvent({type: "interrupted"});
 
 				return;

@@ -1,6 +1,6 @@
 /**
- * @description Guards what Herald's service worker loads. The tts-engines.js
- * module stops all of Herald's speech as it loads (BrowserTtsEngine's cold-start
+ * @description Guards what Harold's service worker loads. The tts-engines.js
+ * module stops all of Harold's speech as it loads (BrowserTtsEngine's cold-start
  * workaround calls chrome.tts.stop()), and the worker loads its modules again
  * each time it wakes, which can be in the middle of a lockdown read: a pause
  * would then stop the read instead. So the worker must never load

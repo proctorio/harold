@@ -1,3 +1,3 @@
 // includes html-doc.js
 
-heraldDoc.ignoreTags = heraldDoc.ignoreTags.replace(", button,", ",");
+haroldDoc.ignoreTags = haroldDoc.ignoreTags.replace(", button,", ",");

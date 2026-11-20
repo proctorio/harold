@@ -48,6 +48,26 @@ function settle(turns = 5)
 }
 
 /**
+ * @description Tracks how a promise settles, readable while it is still pending.
+ *
+ * @param {Promise} promise - The promise to watch.
+ * @return {Object} - Outcome (null while pending, "done", or the error message)
+ * and settled, which resolves with that outcome.
+ */
+function track(promise)
+{
+	const tracked = { outcome: null };
+	tracked.settled = promise.then(() => "done", error => error.message).then(outcome =>
+	{
+		tracked.outcome = outcome;
+
+		return outcome;
+	});
+
+	return tracked;
+}
+
+/**
  * @description Starts a lockdown read whose utterance keeps speaking (the fake
  * delivers start and nothing after it).
  *
@@ -240,16 +260,82 @@ describe("startLockdownRead", () =>
 		expect(utterance.options.voiceName).toBe("Local English");
 	});
 
-	it("fails with error_no_voice and speaks nothing when no local voice fits", async() =>
+	it("fails with error_no_voice and speaks nothing when no local voice fits within 3 seconds, and not before", async() =>
 	{
-		seedVoices([VOICES[0]]);
+		vi.useFakeTimers();
+		try
+		{
+			seedVoices([VOICES[0]]);
+			const read = track(startLockdownRead("Question one"));
 
-		await expect(startLockdownRead("Question one")).rejects.toThrow("error_no_voice");
-		expect(chrome.__tts.utterances).toHaveLength(0);
-		expect(await getLockdownReadState()).toBeNull();
+			await vi.advanceTimersByTimeAsync(2900);
+			expect(read.outcome).toBeNull();
+
+			await vi.advanceTimersByTimeAsync(400);
+			await read.settled;
+			expect(read.outcome).toContain("error_no_voice");
+			expect(chrome.__tts.utterances).toHaveLength(0);
+			expect(await getLockdownReadState()).toBeNull();
+		}
+		finally
+		{
+			vi.useRealTimers();
+		}
 	});
 
-	it("applies the pronunciation corrections Herald's own reading uses", async() =>
+	it("waits for a local voice after a browser start and speaks once one appears", async() =>
+	{
+		vi.useFakeTimers();
+		try
+		{
+			// right after a launch, chrome.tts can list no local voice yet
+			seedVoices([VOICES[0]]);
+			chrome.__tts.eventScript = [{ type: "start" }];
+			const read = track(startLockdownRead("Question one"));
+
+			await vi.advanceTimersByTimeAsync(600);
+			expect(read.outcome).toBeNull();
+			expect(chrome.__tts.utterances).toHaveLength(0);
+
+			seedVoices();
+			await vi.advanceTimersByTimeAsync(300);
+			await read.settled;
+			expect(read.outcome).toBe("done");
+			expect(chrome.__tts.utterances).toHaveLength(1);
+			expect(chrome.__tts.utterances[0].options.voiceName).toBe("Local English");
+		}
+		finally
+		{
+			vi.useRealTimers();
+		}
+	});
+
+	it("ends the wait for a voice at once on a stop for its tab: nothing is spoken and nothing fails", async() =>
+	{
+		vi.useFakeTimers();
+		try
+		{
+			seedVoices([VOICES[0]]);
+			const read = track(startLockdownRead("Question one", { tabId: 7 }));
+
+			await vi.advanceTimersByTimeAsync(300);
+			stopLockdownRead(7);
+			await vi.advanceTimersByTimeAsync(300);
+			expect(read.outcome).toBe("done");
+
+			// voices that arrive later must not bring the read back
+			seedVoices();
+			await vi.advanceTimersByTimeAsync(3000);
+			await read.settled;
+			expect(chrome.__tts.utterances).toHaveLength(0);
+		}
+		finally
+		{
+			vi.useRealTimers();
+		}
+	});
+
+	it("applies the pronunciation corrections Harold's own reading uses", async() =>
 	{
 		const utterance = await startPlaying("Proctorio exam, worth 5 pts");
 
@@ -282,7 +368,7 @@ describe("startLockdownRead", () =>
 		expect(utterance.options.voiceName).toBe("Fred");
 	});
 
-	it("slows a Google native voice the way Herald's player does", async() =>
+	it("slows a Google native voice the way Harold's player does", async() =>
 	{
 		seedVoices([{ voiceName: "Google US English",
 																lang: "en-US",
@@ -486,7 +572,7 @@ describe("lockdown stops are per tab", () =>
 		stop.mockRestore();
 	});
 
-	it("stops a read from any tab on Herald's own stop", async() =>
+	it("stops a read from any tab on Harold's own stop", async() =>
 	{
 		await startPlaying("Question one", { tabId: 7 });
 

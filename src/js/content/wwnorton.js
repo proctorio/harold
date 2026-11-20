@@ -1,10 +1,10 @@
-var rad = heraldDoc;
+var rad = haroldDoc;
 var prevBtn = document.getElementById("control_previous_page");
 var nextBtn = document.getElementById("control_next_page");
 var contentFrame = document.getElementById("section_iframe");
 var currentIndex = 0;
 
-heraldDoc = {
+haroldDoc = {
 	getCurrentIndex: function()
 	{
 		return currentIndex = 0;

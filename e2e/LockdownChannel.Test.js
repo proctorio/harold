@@ -3,7 +3,7 @@
  * lockdown extensions, each keyed for this run only, message the built
  * extension from their service workers: the hash of one stub's ID is in the
  * test copy's lockdown list, and the other stands for any other extension,
- * which Chrome delivers to Herald and Herald must leave unanswered. The same
+ * which Chrome delivers to Harold and Harold must leave unanswered. The same
  * run confirms the channel never touches the open page, that no request
  * leaves the browser, and that the build carries the thirteen lockdown hashes,
  * no stub hash, and no lockdown ID in plain text.
@@ -48,7 +48,7 @@ function isAllowed(url)
 }
 
 /**
- * @description What a stub receives when Herald refuses its message.
+ * @description What a stub receives when Harold refuses its message.
  *
  * @param {string} code - The error code.
  * @return {Object} - The stub-side result.
@@ -68,7 +68,7 @@ test.describe.serial("lockdown channel", () =>
 	let articleBefore;
 
 	/**
-	 * @description Sends a message to Herald from a stub's service worker.
+	 * @description Sends a message to Harold from a stub's service worker.
 	 *
 	 * @param {Object} stub - A stub from launchWithExtension.
 	 * @param {(Object|Array|string)} message - The message, well formed or not.
@@ -76,7 +76,7 @@ test.describe.serial("lockdown channel", () =>
 	 */
 	function send(stub, message)
 	{
-		return stub.worker.evaluate(([heraldId, payload]) => self.sendToHerald(heraldId, payload), [launched.extensionId, message]);
+		return stub.worker.evaluate(([haroldId, payload]) => self.sendToHarold(haroldId, payload), [launched.extensionId, message]);
 	}
 
 	test.beforeAll(async() =>
@@ -106,11 +106,11 @@ test.describe.serial("lockdown channel", () =>
 																																																																										types: ["hello", "readSelection", "stop"] } });
 	});
 
-	test("Herald does not answer an extension that is not a lockdown build, whatever it sends", async() =>
+	test("Harold does not answer an extension that is not a lockdown build, whatever it sends", async() =>
 	{
 		// Chrome delivers (the manifest admits every extension), so the send
 		// resolves instead of failing with "Could not establish connection",
-		// and Herald's silence leaves it with no value: no refusal, no code.
+		// and Harold's silence leaves it with no value: no refusal, no code.
 		const probes = [
 			HELLO,
 			{ v: 2,

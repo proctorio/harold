@@ -1,9 +1,9 @@
 {
-  "name": "herald",
+  "name": "harold",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Herald: a local-first text to speech reader for the browser, built for locked-down assessment environments.",
+  "description": "Harold: a local-first text to speech reader for the browser, built for locked-down assessment environments.",
   "engines": {
     "node": ">=18.0.0"
   },
@@ -18,11 +18,12 @@
     "audit:remote": "bash scripts/audit-remote-code.sh dist",
     "audit:manifest": "bash scripts/verify-manifest.sh dist/manifest.json",
     "audit:lockdown-ids": "node tools/audit-lockdown-ids.js dist",
+    "audit:former-names": "node tools/audit-former-names.js",
     "test:integration": "npm run build && playwright test"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/proctorio/herald.git"
+    "url": "git+https://github.com/proctorio/harold.git"
   },
   "keywords": [
     "text-to-speech",
@@ -32,9 +33,9 @@
   "author": "Proctorio",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/proctorio/herald/issues"
+    "url": "https://github.com/proctorio/harold/issues"
   },
-  "homepage": "https://github.com/proctorio/herald",
+  "homepage": "https://github.com/proctorio/harold",
   "devDependencies": {
     "@axe-core/playwright": "4.13.0",
     "@playwright/test": "1.62.1",
@@ -47,5 +48,8 @@
     "jsdom": "30.0.1",
     "rxjs": "7.8.2",
     "vitest": "4.1.12"
+  },
+  "overrides": {
+    "minimatch": "11.0.3"
   }
 }

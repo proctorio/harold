@@ -1,5 +1,5 @@
 /**
- * Builds the Chrome Web Store artifact: build/herald-<version>.zip, the
+ * Builds the Chrome Web Store artifact: build/harold-<version>.zip, the
  * production package (clean icons, clean name), from a fresh prod-channel
  * build of dist/ so the working dist state (a dev-stamped local build by
  * default) can never leak into it. Portable across the Windows dev machines
@@ -15,13 +15,14 @@ import { execFileSync } from "node:child_process";
 import { zipSync } from "fflate";
 import { zipEntries } from "./zip-entries.js";
 import { findLockdownIds } from "./audit-lockdown-ids.js";
+import { findFormerNames } from "./audit-former-names.js";
 
 rmSync("build", { recursive: true, force: true });
 mkdirSync("build", { recursive: true });
 
 execFileSync(process.execPath, ["tools/build.js"], {
 	stdio: "inherit",
-	env: { ...process.env, HERALD_CHANNEL: "prod" }
+	env: { ...process.env, HAROLD_CHANNEL: "prod" }
 });
 
 // Belt and braces: the store artifact must carry the clean art, never the
@@ -47,8 +48,16 @@ if (findings.length)
 	throw new Error(`dist carries ${findings.length} lockdown extension ID(s) in plain text; refusing to package. Run node tools/audit-lockdown-ids.js dist.`);
 }
 
+// The package carries the current name only: no exceptions in dist, whatever
+// tools/former-names.json allows in the repository.
+const formerNames = findFormerNames("dist").findings;
+if (formerNames.length)
+{
+	throw new Error(`dist carries the former product name ${formerNames.length} time(s); refusing to package. Run node tools/audit-former-names.js dist.`);
+}
+
 const manifest = JSON.parse(readFileSync("dist/manifest.json", "utf-8"));
-const artifact = `build/herald-${manifest.version}.zip`;
+const artifact = `build/harold-${manifest.version}.zip`;
 
 // Every folder and file in dist/ except source maps; see zip-entries.js.
 writeFileSync(artifact, zipSync(zipEntries("dist")));

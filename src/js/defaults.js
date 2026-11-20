@@ -24,11 +24,10 @@ export var config = {
 		"about:"
 	],
 
-	// F6 overlay auto-announce (milestone M5): the CSS selector identifying
-	// the proctoring intervention overlay in exam-safe mode. Ships empty,
-	// which keeps detection disabled, until decision D15 (owner plus the
-	// extension team) fixes the overlay DOM contract. Until D15 lands, tests
-	// may override the selector through the examOverlaySelector storage key.
+	// Overlay auto-announce: the CSS selector identifying the proctoring
+	// intervention overlay in exam-safe mode. Ships empty, which keeps
+	// detection disabled, until the overlay's DOM contract is settled; the
+	// examOverlaySelector storage key overrides it.
 	EXAM_OVERLAY_SELECTOR: "",
 	browserId: getBrowser()
 };
@@ -300,7 +299,7 @@ export function selectSpeechVoice(voices, {voiceName, lang, preferredVoices, loc
 	return voice;
 }
 
-// macOS reports its compact offline voices by a bare name ("Fred"). Herald
+// macOS reports its compact offline voices by a bare name ("Fred"). Harold
 // lists them as "MacOS English [Fred]" and speaks them by the bare name, kept
 // as voiceId.
 export function labelMacVoices(voices, os)
@@ -318,7 +317,7 @@ export function labelMacVoices(voices, os)
 	return voices;
 }
 
-// Language detection confidence bar (finding F8): a detected language counts
+// Language detection confidence bar: a detected language counts
 // only when the text is at least detectMinChars long, the browser reports the
 // detection reliable, and the top candidate has at least detectMinPercentage.
 // Anything weaker returns null.
@@ -361,10 +360,10 @@ export function getActiveTab()
 }
 
 /**
- * EXAM-SAFE MODE (milestone M5)
+ * EXAM-SAFE MODE
  */
 
-// When exam-safe mode is on, Herald reads the active tab only. playTab
+// When exam-safe mode is on, Harold reads the active tab only. playTab
 // already targets the active tab by default; this guard enforces the
 // constraint for every caller that passes an explicit tab, so no future
 // caller can bypass it.
@@ -592,9 +591,9 @@ export function isActivationKey(key)
 
 /**
  * @description Picks the i18n key to announce for a playback state transition.
- * The popup's single polite live region (accessibility spec rule 3) must
- * announce state CHANGES only: the first observed state and repeated polls
- * of an unchanged state produce no announcement.
+ * The popup's single polite live region must announce state CHANGES only:
+ * the first observed state and repeated polls of an unchanged state produce
+ * no announcement.
  *
  * @param {?string} previousState - The last observed state, or null before the first poll.
  * @param {string} state - The newly observed playback state.
@@ -623,9 +622,7 @@ export function setI18nText()
 	}
 
 	// Icon-only controls carry their accessible name in data-i18n-label so
-	// the visible icon glyph is never the announced name (accessibility
-	// spec: all controls have accessible names, icon-only buttons get
-	// aria-label).
+	// the visible icon glyph is never the announced name.
 	for (const elem of document.querySelectorAll("[data-i18n-label]"))
 	{
 		elem.setAttribute("aria-label", brapi.i18n.getMessage(elem.dataset.i18nLabel));
