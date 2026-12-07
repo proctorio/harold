@@ -36,16 +36,16 @@
   },
   "homepage": "https://github.com/proctorio/herald",
   "devDependencies": {
-    "@axe-core/playwright": "4.14.0",
-    "@playwright/test": "1.65.1",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
     "@proctorio/eslint-config": "4.0.20",
-    "@vitest/coverage-v8": "5.1.1",
-    "@webext-core/fake-browser": "2.0.1",
+    "@vitest/coverage-v8": "5.1.2",
+    "@webext-core/fake-browser": "2.0.2",
     "esbuild": "0.28.2",
-    "eslint": "10.15.0",
+    "eslint": "10.16.0",
     "fflate": "0.8.3",
     "jsdom": "31.0.1",
     "rxjs": "7.8.2",
-    "vitest": "5.1.1"
+    "vitest": "5.1.2"
   }
 }
