@@ -1,6 +1,6 @@
 {
   "name": "harold",
-  "version": "0.1.0",
+  "version": "1.0.29",
   "private": true,
   "type": "module",
   "description": "Harold: a local-first text to speech reader for the browser, built for locked-down assessment environments.",
